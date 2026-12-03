@@ -1,0 +1,6 @@
+id=video_bootanim_maker
+name=Boot Studio — Boot Animation Module
+version=1.0.0
+versionCode=100
+author=clustix
+description=Create systemless PNG boot animations from video using WebUI. Includes static ARM64 FFmpeg and Info-ZIP zip. Android 10+.

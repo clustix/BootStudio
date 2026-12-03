@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://mui.kernelsu.org; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#111218"><title>Boot Studio</title>
+<link rel="stylesheet" href="https://mui.kernelsu.org/internal/colors.css"><link rel="stylesheet" href="https://mui.kernelsu.org/mmrl/colors.css"><link rel="stylesheet" href="style.css"><script src="i18n.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.1 8.1 12 12M8.1 15.9 12 12l8-8"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 6h18M7 22l-4-4 4-4m14 4H3M3 6v5m18 7v-5"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M4 5v14M9 12h11m-4-4 4 4-4 4M9 5v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+</defs></svg>
+<main>
+<header class="appbar"><a class="brand" href="index.html"><span>Boot Studio</span></a><span class="version">1.2</span></header>
+<div class="page-heading"><span class="eyebrow">ВИДЕО → БУТАНИМАЦИЯ</span><h1>Новая анимация</h1><p>Выбери момент, который встречает тебя.</p></div>
+<div id="notice" class="notice" role="status" aria-live="polite">Подключение к устройству…</div>
+<form id="settings">
+<input id="video" type="file" accept="video/*" hidden>
+<section class="media-card">
+<button id="chooseVideo" class="upload-zone" type="button"><span class="upload-icon"><svg><use href="#i-video"/></svg><span class="plus"><svg><use href="#i-plus"/></svg></span></span><strong>Добавить видео</strong><span>Из галереи или файлов устройства</span><span class="small-pill">Выбрать видео <svg><use href="#i-arrow"/></svg></span><small>До 512 МиБ · фрагмент до 2 минут</small></button>
+<div id="selectedMedia" hidden>
+<div class="media-top"><div class="file-details"><span class="file-name" id="fileName"></span><span class="file-meta" id="fileInfo"></span></div><button id="replaceVideo" class="icon-button" type="button" aria-label="Заменить видео"><svg><use href="#i-refresh"/></svg></button></div>
+<div class="preview-stage"><video id="preview" muted playsinline preload="metadata" aria-label="Предпросмотр выбранного фрагмента"></video><div id="previewFallback" hidden>WebView не поддерживает предпросмотр этого формата. Обрезку всё равно можно задать вручную.</div><span class="preview-label">На экране устройства</span><button id="play" class="play-button" type="button" aria-label="Воспроизвести фрагмент"><svg><use href="#i-play"/></svg></button><span class="preview-time" id="previewTime">0:00</span></div>
+<div class="preview-caption"><span id="videoDimensions">Оригинал</span><span>Звук отключён</span></div>
+</div></section>
+<section id="trimCard" class="card trim-card" hidden>
+<div class="section-heading"><div><span class="overline">МОНТАЖ</span><h2>Оставь нужный момент</h2></div><span id="clipDuration" class="tonal-badge">0 с</span></div>
+<div class="timeline" id="timeline"><div class="timeline-pattern"></div><div id="trimSelection" class="trim-selection"></div><div id="playhead" class="playhead"></div><input id="trimStartRange" type="range" min="0" max="120" value="0" step="0.01" aria-label="Начало фрагмента"><input id="trimEndRange" type="range" min="0" max="120" value="10" step="0.01" aria-label="Конец фрагмента"></div>
+<div class="timeline-labels"><span>НАЧАЛО</span><span>КОНЕЦ</span></div>
+<div class="time-fields"><label class="filled-field"><span>От, секунды</span><input id="trimStart" required type="number" min="0" max="999999" step="0.001" value="0" inputmode="decimal"></label><span class="time-separator">—</span><label class="filled-field"><span>До, секунды</span><input id="trimEnd" required type="number" min="0.001" max="999999" step="0.001" value="10" inputmode="decimal"></label></div>
+<p id="trimHint" class="helper">Потяни края выделения или укажи точное время.</p>
+<button id="previewClip" class="text-button" type="button"><svg><use href="#i-play"/></svg>Посмотреть фрагмент</button>
+</section>
+<section class="card"><div class="section-heading"><div><span class="overline">ИЗОБРАЖЕНИЕ</span><h2>Качество и плавность</h2></div><svg class="heading-icon"><use href="#i-settings"/></svg></div>
+<div class="setting-label"><span>Частота кадров</span><span class="helper">FPS</span></div><div class="segments" role="group" aria-label="Частота кадров"><button type="button" data-group="fps" data-value="24" aria-pressed="false">24</button><button type="button" data-group="fps" data-value="30" aria-pressed="true">30</button><button type="button" data-group="fps" data-value="60" aria-pressed="false">60</button></div><input id="fps" type="hidden" value="30">
+<div class="setting-label spaced"><span>Разрешение анимации</span><span class="helper">От экрана</span></div><div class="segments scale-segments" role="group" aria-label="Масштаб разрешения"><button type="button" data-group="scale" data-value="50" aria-pressed="true">50%<small>Легче</small></button><button type="button" data-group="scale" data-value="75" aria-pressed="false">75%<small>Баланс</small></button><button type="button" data-group="scale" data-value="100" aria-pressed="false">100%<small>Детальнее</small></button></div><input id="scale" type="hidden" value="50">
+<div class="output-info"><span class="status-dot"></span><span id="output">Определяем экран…</span></div>
+<details class="screen-details"><summary>Разрешение дисплея <span id="screenSize">Авто</span><svg><use href="#i-chevron"/></svg></summary><p id="resolution" class="helper">Определяем физический размер экрана.</p><div class="two-fields"><label class="filled-field"><span>Ширина, px</span><input id="width" type="number" min="64" max="4096" step="1" required inputmode="numeric"></label><label class="filled-field"><span>Высота, px</span><input id="height" type="number" min="64" max="4096" step="1" required inputmode="numeric"></label></div></details>
+</section>
+<section class="card"><div class="section-heading"><div><span class="overline">ВОСПРОИЗВЕДЕНИЕ</span><h2>Как повторять</h2></div></div>
+<div class="mode-options" role="group" aria-label="Режим повторения"><button type="button" class="mode-option" data-group="mode" data-value="loop" aria-pressed="true"><svg><use href="#i-loop"/></svg><span><strong>Весь фрагмент</strong><small>Повторять от начала до конца</small></span><span class="radio-dot"></span></button><button type="button" class="mode-option" data-group="mode" data-value="split" aria-pressed="false"><svg><use href="#i-split"/></svg><span><strong>Вступление и хвост</strong><small>Начало один раз, затем повтор</small></span><span class="radio-dot"></span></button></div><input id="mode" type="hidden" value="loop">
+<div id="splitRow" class="split-settings" hidden><label class="filled-field"><span>Начало повтора, секунды</span><input id="split" type="number" min="0.001" max="119" step="0.001" value="3" inputmode="decimal"></label><p class="helper">Считается от начала обрезанного фрагмента.</p></div>
+</section>
+<div class="render-dock"><div class="render-summary"><span id="renderSummary">Выбери видео для начала</span></div><button id="generate" class="primary-button" type="submit" disabled><span>Создать анимацию</span><svg><use href="#i-arrow"/></svg></button></div>
+</form>
+<section class="card progress-card"><div class="section-heading compact"><h2>Состояние</h2><span id="phase" class="tonal-badge">Ожидание</span></div><progress id="progress" max="100" value="0" aria-label="Прогресс обработки"></progress><p id="progressText" class="helper">Анимация появится после перезагрузки.</p><details class="log-details"><summary>Журнал обработки<svg><use href="#i-chevron"/></svg></summary><pre id="logs" tabindex="0">Здесь появятся подробности обработки.</pre></details></section>
+<div class="maintenance"><button id="discard" class="text-button" type="button" disabled>Удалить прерванную загрузку</button><button id="reset" class="text-button danger" type="button" disabled><svg><use href="#i-refresh"/></svg>Вернуть исходную анимацию</button></div>
+<footer>Изображение заполняет экран с обрезкой по центру.<br>Для KSU / ReSukiSU нужен активный модуль монтирования.<br><span class="author">clustix · Boot Studio</span></footer>
+</main>
+<dialog id="resetDialog"><div class="dialog-icon"><svg><use href="#i-refresh"/></svg></div><h2>Вернуть исходную анимацию?</h2><p>Текущая подмена будет удалена. Изменение вступит в силу после перезагрузки.</p><div class="dialog-actions"><button id="cancelReset" class="text-button" type="button">Отмена</button><button id="confirmReset" class="text-button danger" type="button">Сбросить</button></div></dialog>
+</body></html>

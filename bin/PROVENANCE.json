@@ -1,0 +1,19 @@
+{
+  "ffmpeg": {
+    "repository": "https://github.com/rhythmcache/ffmpeg-android",
+    "release": "build-264",
+    "url": "https://github.com/rhythmcache/ffmpeg-android/releases/download/build-264/ffmpeg-8.0-ee2eb6c-Static-android-arm64-v8a.zip",
+    "release_archive_digest": "sha256:a18551c916b3cb60c41930d0affdf44763497fe318ccec9555ab93097a9c28c8",
+    "ffmpeg_commit": "ee2eb6c",
+    "minimum_android_api": 29,
+    "sha256": "67e703ba03ea4598da4ee10117312e70b089129e423e2f5b139aafc8755f0b15",
+    "size": 100467512
+  },
+  "zip": {
+    "repository": "https://github.com/Magisk-Modules-Repo/zipsigner",
+    "url": "https://raw.githubusercontent.com/Magisk-Modules-Repo/zipsigner/0239ba28e54b7b4c920a236785b5fcff271c73ed/bin/zip-arm64",
+    "version": "3.0",
+    "sha256": "e80468affe7b0d4cef467f2b1618f76b4e1ddcfd01e3ac9d42edd4c67bd6b481",
+    "size": 487328
+  }
+}
